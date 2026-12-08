@@ -49,4 +49,3 @@
 - [Rate limits](https://github.com/Hello-N00del/gremion/wiki/Rate-limits)
 - [Name and trademark](https://github.com/Hello-N00del/gremion/wiki/Name-and-trademark)
 - [Vendor security notices](https://github.com/Hello-N00del/gremion/wiki/Vendor-security-notices)
-- [Images in published content](https://github.com/Hello-N00del/gremion/wiki/Images-in-published-content)
