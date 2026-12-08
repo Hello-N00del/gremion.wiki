@@ -2,6 +2,7 @@
 
 **Modules**
 - [Overview](https://github.com/Hello-N00del/gremion/blob/main/docs/modules.md)
+- [Open polls](https://github.com/Hello-N00del/gremion/wiki/Open-polls)
 
 **Install and operate**
 - [Install](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/runbook/install.md)
@@ -21,6 +22,8 @@
 - [Architecture](https://github.com/Hello-N00del/gremion/wiki/Architecture)
 - [Sign-in and rights](https://github.com/Hello-N00del/gremion/wiki/Sign-in-and-rights)
 - [Kernel API service](https://github.com/Hello-N00del/gremion/wiki/Kernel-API-service)
+- [What runs on a host](https://github.com/Hello-N00del/gremion/wiki/What-runs-on-a-host)
+- [Decision log](https://github.com/Hello-N00del/gremion/wiki/Decision-log)
 
 **Develop**
 - [Setup](https://github.com/Hello-N00del/gremion/blob/main/docs/DEVELOPMENT.md)
@@ -45,3 +48,5 @@
 - [Isolation evidence](https://github.com/Hello-N00del/gremion/wiki/Isolation-evidence)
 - [Rate limits](https://github.com/Hello-N00del/gremion/wiki/Rate-limits)
 - [Name and trademark](https://github.com/Hello-N00del/gremion/wiki/Name-and-trademark)
+- [Vendor security notices](https://github.com/Hello-N00del/gremion/wiki/Vendor-security-notices)
+- [Images in published content](https://github.com/Hello-N00del/gremion/wiki/Images-in-published-content)

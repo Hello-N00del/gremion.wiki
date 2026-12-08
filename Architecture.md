@@ -652,7 +652,7 @@ must be migrated **before** the upgrade are in
 ## Decision log
 
 The dated, numbered decisions (`DL-001` onward) are in
-[`docs/architecture/decision-log.md`](https://github.com/Hello-N00del/gremion/blob/main/docs/architecture/decision-log.md). The rows below are
+[`docs/architecture/decision-log.md`](https://github.com/Hello-N00del/gremion/wiki/Decision-log). The rows below are
 the standing design choices this page describes.
 
 | Decision | Rationale |
