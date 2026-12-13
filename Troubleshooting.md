@@ -405,6 +405,18 @@ what `X-Forwarded-Host` (the whole tenant selector) says; historically that aime
 a second tenant's self-call at the **default** tenant. Do not point it at the
 public apex.
 
+### `gremion-services wire` refuses a Nextcloud app (production)
+
+`wire` reads `occ app:list` and stops with a message such as "Nextcloud app `polls` is at version X but the image pins Y" or "is not enabled". The data volume kept the copy it already had across an image bump, and `wire` never changes an app. Run `gremion-services align-apps` (add `--allow-downgrade` only when `align-apps` refuses because the app is newer than its pin), then `wire` again. The app store is off, so `occ app:install` and the admin page are not the way. See [Deployment](https://github.com/Hello-N00del/gremion/wiki/Deployment#nextcloud-apps-that-drifted-from-their-pins).
+
+### A module switch stays "applying" and the settings refuse to save (production)
+
+A customer's `config.json` that exists but cannot be read (not valid JSON, or it fails the schema) is never written over: `readConfig` only returns defaults for it, and a write built from those defaults would replace every setting of the customer.
+
+- `writeConfig` throws `ConfigUnreadableError` (`gremion-ui/src/lib/server/config-unreadable.ts`). A settings route that writes the config (for example `PATCH /api/settings` and the calendar's shared settings) answers **409** with `code: "CONFIG_UNREADABLE"` and a message that nothing was saved and the file is left as it is.
+- The module-switch reconciler (`gremion-ui/src/lib/server/module-switch/reconciler.ts`) does not apply a request while the file cannot be read: the request stays `applying`, the deferral is logged, and once its lease expires a later pass retries it. A request to enable a module has no pre-apply work done and the module is held off (not shown as on from the fallback defaults) until the apply completes. The council sees "The configuration file cannot be read ... Once it can be read again, the change is applied" as the reason (`settings.modules.notice.configUnreadable`); the stored record carries only the marker `config-unreadable`, not the file path.
+- Repair or restore the tenant's `config.json`; the next reconcile pass applies the request. A missing file (a fresh install) is not this case and is still created.
+
 ---
 
 ## Migrations

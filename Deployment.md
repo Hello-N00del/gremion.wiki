@@ -587,6 +587,18 @@ from this repo, so a source change to `docker/legal/`, `docker/vector/` or
 `docker/fallback/` needs the same rebuild before the new bytes reach a
 deployment.
 
+### Nextcloud apps that drifted from their pins
+
+The four Nextcloud apps are pinned in `docker/nextcloud/apps.lock` and baked into the image, but an existing data volume keeps the copy it already has. After an image bump (or an app moved by hand before the app store was switched off) an app can therefore sit older, newer, disabled or absent against the pin. `gremion-services wire <slug>` reads `occ app:list` and **refuses** such an app with a message naming it; it never changes one. The explicit way back is:
+
+```bash
+gremion-services align-apps [--allow-downgrade]
+```
+
+For each pinned app that is not enabled at its pin, it runs the image's `gremion-align-app` as the web server's user: when the copy on the volume is not at the pin, the baked copy replaces the app's directory on the volume wholesale, and the app is enabled from it (the app store is off and is never used). It then runs `occ upgrade` and reads `occ app:list` back; every app it aligned must be enabled at its pin, or the verb fails and names the app. It takes the host lock, prints and logs each move to the system log (tag `gremion-services`, for example `ALIGN: polls 7.9.0 -> 8.0.1`), and changes nothing when every app is already at its pin.
+
+An app **newer** than its pin is refused before anything is changed, because the newer release has already changed the database and moving the code back keeps those changes. `--allow-downgrade` does it anyway and prints a warning. Run `wire` again afterwards: its app check passes. Details: [pilot-services.md](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/pilot-services.md), [host-tooling.md](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/host-tooling.md).
+
 ### Schema-rename rebuilds
 
 When a SvelteKit service has had a SQL schema rename (column, table, or enum

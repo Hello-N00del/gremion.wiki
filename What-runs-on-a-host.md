@@ -33,6 +33,16 @@ A colour owns no data, so switching back does not move any. Limits and cost per 
 
 Third-party images are pinned by digest. Gremion's own images are released by digest too, see [Deployment](https://github.com/Hello-N00del/gremion/wiki/Deployment).
 
+### Nextcloud apps and the app store
+
+Nextcloud runs four apps that Gremion needs: `groupfolders`, `polls`, `richdocuments` and `user_oidc`. Each is pinned by version and checksum in [docker/nextcloud/apps.lock](https://github.com/Hello-N00del/gremion/blob/main/docker/nextcloud/apps.lock) and baked into the image. The Nextcloud app store is switched off (`appstoreenabled` is the boolean `false`): `config/custom.config.php` sets it for a fresh install and the before-starting hook [disable-appstore.sh](https://github.com/Hello-N00del/gremion/blob/main/docker/nextcloud/hooks/before-starting/disable-appstore.sh) sets it again on every container start. No update from the Nextcloud admin page can move a pinned app, and an app is only ever enabled from the copy on disk (`gremion-enable-app`), never downloaded.
+
+A data volume keeps the apps it already has, so an image bump does not reach an existing volume by itself. `gremion-services wire` refuses an app that is not enabled at its pin and changes nothing; `gremion-services align-apps` puts it back, see [Deployment](https://github.com/Hello-N00del/gremion/wiki/Deployment#nextcloud-apps-that-drifted-from-their-pins) and [pilot-services.md](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/pilot-services.md).
+
+### Collabora server warnings
+
+The compose file starts Collabora with `--o:logging.disable_server_audit=true`. That switches off only the "check your server warnings" bar and dialog that the editor shows to an administrator; the same findings stay in the container log. Re-check the key against the pinned image's own `coolwsd.xml` on every Collabora bump, because a key the image does not know is ignored silently ([docker/collabora/Dockerfile](https://github.com/Hello-N00del/gremion/blob/main/docker/collabora/Dockerfile)).
+
 ## App project
 
 Each colour runs the web app (`gremion-ui`), the public portal (`gremion-public`), the control panel and the [kernel API](https://github.com/Hello-N00del/gremion/wiki/Kernel-API-service). The calendar, content, newsletter and board services start with their own profile. Migrations and customer creation run as one-off containers.

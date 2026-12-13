@@ -266,6 +266,14 @@ one. Removing the old path before the new one is backed up is data-loss-by-omiss
   shred failure must ABORT the delete — no silent data remanence.
 - **Health** — the tenant health probe gains a `leaf` check (`GET /healthz/tenants`
   on the leaf); a failing leaf flips the tenant UNHEALTHY.
+  Bound the leaf's answer: the leaf limits each of its two stages (the catalog
+  listing, then all tenant probes side by side) to `HEALTHZ_STAGE_DEADLINE_MS` (8 s),
+  so a tenant database that accepts the connection and never answers fails only its
+  own row. It answers **503 with every tenant listed** as soon as one database is down;
+  the probe (`probeLeafHealth`, `gremion-ui/src/lib/server/tenant/health.ts`) reads a
+  503 with rows like a 200, so each tenant's own row decides, and any other refusal or
+  a 503 without rows fails the check with its status. The probe's own timeout
+  (`LEAF_HEALTH_TIMEOUT_MS`, 20 s) must stay above twice the leaf's stage deadline.
 
 Only once those three surfaces address the leaf DB does removal run.
 
