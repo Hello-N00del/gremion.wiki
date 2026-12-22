@@ -1,6 +1,10 @@
 # Gremion
 
-Gremion is an open, self-hostable platform for councils and committees: minutes, votes, calendar, tasks, files and chat in one place.
+Gremion is open-source software for councils and committees: meetings, resolutions and minutes, together with files, calendar and chat under one login.
+
+It is in pilot operation with one student council (*Studierendenrat*, StuRa) since November 2026. There is no stable release yet, and setting it up needs experience with Docker and servers.
+
+Website: [gremion.de](https://gremion.de) (German), [gremion.de/en](https://gremion.de/en) (English)
 
 | You are | Start here |
 |---|---|
