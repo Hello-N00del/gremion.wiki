@@ -24,6 +24,7 @@ A colour owns no data, so switching back does not move any. Limits and cost per 
 | Traefik | `v3.7.17` | in production, with a Docker socket proxy in front of the Docker API |
 | Synapse (Matrix) | `v1.166.0` | with the `messaging` profile |
 | Nextcloud | `33-apache`, with its own Redis 7 | with the `nextcloud` profile |
+| Nextcloud background jobs (`nextcloud-cron`) | the same image as Nextcloud | with the `nextcloud` profile |
 | Collabora | `26.04.6.2.1` | with the `collabora` profile |
 | LiveKit | `v1.7.2` | with the `video` profile |
 | Element Call | pinned by digest | with the `video` profile |
@@ -38,6 +39,14 @@ Third-party images are pinned by digest. Gremion's own images are released by di
 Nextcloud runs four apps that Gremion needs: `groupfolders`, `polls`, `richdocuments` and `user_oidc`. Each is pinned by version and checksum in [docker/nextcloud/apps.lock](https://github.com/Hello-N00del/gremion/blob/main/docker/nextcloud/apps.lock) and baked into the image. The Nextcloud app store is switched off (`appstoreenabled` is the boolean `false`): `config/custom.config.php` sets it for a fresh install and the before-starting hook [disable-appstore.sh](https://github.com/Hello-N00del/gremion/blob/main/docker/nextcloud/hooks/before-starting/disable-appstore.sh) sets it again on every container start. No update from the Nextcloud admin page can move a pinned app, and an app is only ever enabled from the copy on disk (`gremion-enable-app`), never downloaded.
 
 A data volume keeps the apps it already has, so an image bump does not reach an existing volume by itself. `gremion-services wire` refuses an app that is not enabled at its pin and changes nothing; `gremion-services align-apps` puts it back, see [Deployment](https://github.com/Hello-N00del/gremion/wiki/Deployment#nextcloud-apps-that-drifted-from-their-pins) and [pilot-services.md](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/pilot-services.md).
+
+### Nextcloud background jobs
+
+`nextcloud-cron` runs Nextcloud's background jobs every 5 minutes. They clear away the parts of unfinished uploads, thin out old file versions and remove deleted calendar entries for good after Nextcloud's default times; this repository sets none of its own. The service is unhealthy when the last completed run is more than 2 hours old, and `gremion-cd` refuses a release while a state service is unhealthy. What is kept for how long is in [compliance.md](https://github.com/Hello-N00del/gremion/blob/main/docs/compliance.md), section 2.3.
+
+### Importing many or large files
+
+The Files page takes whole folders. A file above 10 MiB goes up in parts, so there is no size limit per file; the storage limit of the customer still applies. Starting the same import again skips what is there already with the same name and size. What to watch on the host meanwhile is in [pilot-services.md](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/pilot-services.md).
 
 ### Collabora server warnings
 

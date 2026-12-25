@@ -594,3 +594,13 @@ container start, and no realm is imported at boot).
 The Keycloak realm encodes the LoA mapping (`acr.loa.map`) that §5's `ACR_TO_LOA`
 mirrors. Keycloak runs in the state project (see
 [`architecture.md`](https://github.com/Hello-N00del/gremion/wiki/Architecture) for the service set).
+
+## 9. Names, user names and e-mail addresses
+
+**User names.** An account that the app or the provisioner creates gets a random user name such as `k7md-x3qp`. People sign in with their e-mail address and need not know it. Accounts made earlier keep their name. To reset an operator's password, look the account up by its address and set the password by its id.
+
+**E-mail addresses.** An ordinary member does not get the addresses of other members, on a page or in an answer of the server. The council, IT and the administrator of a committee (for that committee) see them, and everybody sees their own.
+
+**First and last name.** Other members see them, for example in minutes, attendance lists and member lists. The sign-in page that asks for the names and the profile settings both say so. The sentence on the sign-in page comes from the login theme, so a change to it takes effect when Keycloak is recreated.
+
+**Equal names.** Two people with the same name in one list each get a short mark, for example `Ada Example (#K7QD)`. It is derived from the internal account id.

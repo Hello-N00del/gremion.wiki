@@ -92,7 +92,7 @@ State project, started without a profile: `postgres`, `governance-postgres`,
 | `mailpit` | Dev-only SMTP catcher (`profiles: [dev]`, `:1025`); a tenant sends to it, or to a real relay, through its own SMTP settings — see [`docs/runbooks/email-smtp.md`](https://github.com/Hello-N00del/gremion/wiki/E-mail) |
 | `traefik`, `docker-socket-proxy` | The edge, under `profiles: [production]` |
 | `pgbouncer`, `fallback` | Added by `docker-compose.prod.yml` (`fallback` under `profiles: [production]`) |
-| `matrix` (Synapse), `nextcloud` with `nextcloud-postgres` and `nextcloud-redis`, `collabora`, `livekit`, `element-call` | The collaboration services behind the `messaging`, `nextcloud`, `collabora` and `video` profiles |
+| `matrix` (Synapse), `nextcloud` with `nextcloud-postgres`, `nextcloud-redis` and `nextcloud-cron` (its background jobs), `collabora`, `livekit`, `element-call` | The collaboration services behind the `messaging`, `nextcloud`, `collabora` and `video` profiles |
 
 | Service (app tier) | Role |
 |---|---|

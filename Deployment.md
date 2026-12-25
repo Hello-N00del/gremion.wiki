@@ -79,7 +79,7 @@ pilot install renders):
 |---------|----------|
 | `board`, `calendar`, `content`, `finance`, `handover`, `newsletter`, `vault` | that module's own PostgreSQL server (`<id>-postgres`); `calendar`, `content` and `newsletter` also gate the leaf service in the app project |
 | `messaging` | `messaging-postgres` and `matrix` (Synapse) |
-| `nextcloud` | `nextcloud-postgres`, `nextcloud-redis`, `nextcloud` |
+| `nextcloud` | `nextcloud-postgres`, `nextcloud-redis`, `nextcloud`, `nextcloud-cron` |
 | `collabora` | `collabora` |
 | `video` | `livekit`, `element-call` |
 | `production` | `traefik`, `docker-socket-proxy`, and `fallback` from the production overlay |
@@ -595,7 +595,7 @@ The four Nextcloud apps are pinned in `docker/nextcloud/apps.lock` and baked int
 gremion-services align-apps [--allow-downgrade]
 ```
 
-For each pinned app that is not enabled at its pin, it runs the image's `gremion-align-app` as the web server's user: when the copy on the volume is not at the pin, the baked copy replaces the app's directory on the volume wholesale, and the app is enabled from it (the app store is off and is never used). It then runs `occ upgrade` and reads `occ app:list` back; every app it aligned must be enabled at its pin, or the verb fails and names the app. It takes the host lock, prints and logs each move to the system log (tag `gremion-services`, for example `ALIGN: polls 7.9.0 -> 8.0.1`), and changes nothing when every app is already at its pin.
+For each pinned app that is not enabled at its pin, it runs the image's `gremion-align-app` as the web server's user: when the copy on the volume is not at the pin, the baked copy replaces the app's directory on the volume wholesale, and the app is enabled from it (the app store is off and is never used). It then runs `occ upgrade` and reads `occ app:list` back; every app it aligned must be enabled at its pin, or the verb fails and names the app. It takes the host lock, prints and logs each move to the system log (tag `gremion-services`, for example `ALIGN: polls 7.9.0 -> 8.0.1`), and changes nothing when every app is already at its pin. While it changes an app it stops `nextcloud-cron` and starts it again afterwards, also when a step fails; a run that is killed outright leaves it stopped.
 
 An app **newer** than its pin is refused before anything is changed, because the newer release has already changed the database and moving the code back keeps those changes. `--allow-downgrade` does it anyway and prints a warning. Run `wire` again afterwards: its app check passes. Details: [pilot-services.md](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/pilot-services.md), [host-tooling.md](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/host-tooling.md).
 

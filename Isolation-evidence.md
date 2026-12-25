@@ -174,7 +174,8 @@ gremion-isolation-live <slugA> <slugB> [--unit NAME] [--user NAME]
 
 Run on the host, after both customers are created and wired and the operator has
 made the fixture (an org unit `isoprobe` with its chat room and files folder, a
-member whose name starts with `isoprobe`, a file `isoprobe-<slug>.odt` in the
+member whose user name starts with `isoprobe`, created by hand in the admin
+console of both realms because the app gives new accounts random user names, a file `isoprobe-<slug>.odt` in the
 folder, a poll and a calendar event titled `isoprobe-<slug>`; the header of
 `infra/host/bin/gremion-isolation-live` has the full list). It acts as that one
 fixture user in both realms, through the public edge and the in-network

@@ -18,6 +18,10 @@ pnpm test:unit:watch    # watch mode
 pnpm coverage           # with V8 coverage report
 ```
 
+### Browser tests
+
+`pnpm test:browser` runs the component tests that need a real browser (Chromium): layout, focus, touch and the German or English form of native fields. The job "Browser tests (gremion-ui)" runs them on Linux for every pull request and is part of the Verify gate. Fonts there are wider than on Windows, so a layout test that is green on Windows can be red in the job. Details: [TESTING.md](https://github.com/Hello-N00del/gremion/blob/main/docs/TESTING.md).
+
 ### Test locations
 
 ```
