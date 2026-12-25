@@ -48,6 +48,10 @@ A data volume keeps the apps it already has, so an image bump does not reach an 
 
 The Files page takes whole folders. A file above 10 MiB goes up in parts, so there is no size limit per file; the storage limit of the customer still applies. Starting the same import again skips what is there already with the same name and size. What to watch on the host meanwhile is in [pilot-services.md](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/pilot-services.md).
 
+### Files in the chat
+
+A chat message holds up to 20 photos and videos or one other file, 20 MB per file. The chat server stores them on its own volume. Deleting a message removes its files, and a file nobody opened for 365 days is removed while its message stays. No daily amount per person is set, and files are not scanned for viruses. Types, limits and how to set a daily amount: [messaging module](https://github.com/Hello-N00del/gremion/blob/main/modules/messaging/README.md).
+
 ### Collabora server warnings
 
 The compose file starts Collabora with `--o:logging.disable_server_audit=true`. That switches off only the "check your server warnings" bar and dialog that the editor shows to an administrator; the same findings stay in the container log. Re-check the key against the pinned image's own `coolwsd.xml` on every Collabora bump, because a key the image does not know is ignored silently ([docker/collabora/Dockerfile](https://github.com/Hello-N00del/gremion/blob/main/docker/collabora/Dockerfile)).

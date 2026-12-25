@@ -1,4 +1,4 @@
-In an open poll, any member asks a question, and the other members answer and see the result. It is not a secret ballot and not a formal resolution (Beschluss).
+In an open poll, any member asks a question, and the other members answer. They see the result while the poll runs or, if its creator chose so, after its end. It is not a secret ballot and not a formal resolution (Beschluss).
 
 During the pilot there are two forms side by side. Neither is a fallback for the other.
 
@@ -10,6 +10,16 @@ During the pilot there are two forms side by side. Neither is a fallback for the
 
 The pilot measures which form members actually use. The standard form is chosen after that.
 
+## The chat poll
+
+- One question with 2 to 20 answers, one or several choices. A vote can be changed or withdrawn until the end.
+- The result shows counts only. The creator can choose that it also names who voted for what; the poll says so before anybody votes.
+- The creator can keep the result hidden until the end. When a room is archived, a hidden result that was never ended is shown.
+- Only the creator ends a poll. A new poll counts as unread, a vote does not.
+- The chat server knows each vote with its sender, also when the page shows counts only. What is stored is in [compliance.md](https://github.com/Hello-N00del/gremion/blob/main/docs/compliance.md), section 1.3.
+
+How it is built: [messaging module](https://github.com/Hello-N00del/gremion/blob/main/modules/messaging/README.md).
+
 ## What texts may and may not say
 
 As built, neither form is anonymous and neither checks who may answer. No screen, portal page, offer or demo may describe them as:
@@ -20,7 +30,7 @@ As built, neither form is anonymous and neither checks who may answer. No screen
 What may be said:
 
 - an open poll among the council's members
-- other members can see the answers
+- in a votes poll other members can see the answers; in a chat poll only when its creator chose names
 - an indicative decision, not a Beschluss
 - the votes poll is recorded in the register, the chat poll is not
 
