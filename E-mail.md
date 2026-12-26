@@ -222,19 +222,20 @@ An optional per-tenant credential lives in the control-DB registry row:
 ## Reminders for ending offices
 
 A job runs once a day at 07:00 (server clock) for every customer whose SMTP is
-configured. It is part of the calendar module's code. With the new user
-management, the holder of an ending office gets a mail 30, 14 and 7 days before
-the end and on the last day, first in German, then in English. Only the holder
-gets it. A changed end date moves the reminders, and a failed send is tried
-again on the following days, up to five times. Customers on the old user
-management keep the texts and dates they had.
+configured. It is part of the calendar module's code. With the
+[new user management](https://github.com/Hello-N00del/gremion/blob/main/docs/runbooks/tenant-lifecycle.md#the-new-user-management-at-the-end-of-a-creation),
+which a newly created customer gets, the holder of an ending office gets a mail
+30, 14 and 7 days before the end and on the last day, first in German, then in
+English. Only the holder gets it. A changed end date moves the reminders. A failed
+send is tried again on the following days, at most five tries in all. Customers on
+the old user management keep the texts and dates they had.
 
 ## When a newsletter counts as sent
 
 With the newsletter service, which an installed server runs, a newsletter is
 `sent` only when every recipient has been delivered. A recipient whose attempt
-failed is held for 15 minutes, so send it again after that time. An address that
-the mail server keeps refusing keeps the newsletter `failed`; take it off the
+failed is held for 15 minutes, so send the newsletter again after that time. An
+address that the mail server keeps refusing keeps the newsletter `failed`; take it off the
 list and send again. Details: [publishing module](https://github.com/Hello-N00del/gremion/blob/main/modules/publishing/README.md).
 
 ## Switching a tenant to a real outbound relay (production)

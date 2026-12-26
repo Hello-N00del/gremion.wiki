@@ -19,8 +19,8 @@ already has an entry keeps it.
 Seeding a vertical and importing a member list offer every vertical under
 [`verticals/`](https://github.com/Hello-N00del/gremion/blob/main/verticals/README.md): today `stura` (student
 council), `municipal` (municipal council) and `university` (a university
-committee, the Senat). None is preselected, because playing in a vertical cannot
-be taken back. A new vertical needs no change to the panel's code.
+committee, the Senat). None is preselected, because seeding a vertical cannot be
+undone. A new vertical needs no change to the panel's code.
 
 ## Who may use it (TRD-048)
 

@@ -12,7 +12,8 @@ Closes gap **G-010** (Wave 3a, task T3.1).
 | Setup config      |   5   | 1 hour | `/api/setup/seed`, `/api/setup/test-smtp`         | Client IP      | Inside each handler, **before** setup-token validation      |
 | Public unsubscribe|  10   | 1 hour | `/api/newsletter/unsubscribe`                    | Client IP      | Inside the handler, **before** token lookup                 |
 | Newsletter send-now |  3 | 1 hour | `/api/newsletter/[id]/send-now`                  | User id        | Inside the handler, after the role gate                     |
-| Palette search    |  60   | 1 minute | `/api/search`                                  | Tenant + user id | Inside the handler, after the sign-in and customer checks |
+| Palette search    |  60   | 1 minute | `/api/search`, and the search for people to add on a committee page (one shared budget) | Tenant + user id | Inside the handler, after the sign-in and customer checks |
+| Invitations       |  60   | 1 hour | `/api/members/invite`, and resend and revoke below it (one shared budget) | Tenant + user id | Inside each handler, after the sign-in check |
 
 > **gremion#22 finding 3:** the Finance-mutation tier (`requireFinanceRateLimit`
 > + a `financeRateLimitGuard` hook in `hooks.server.ts`) documented here in an
@@ -28,7 +29,8 @@ All tiers respond with `429 Too Many Requests`, a JSON envelope
 (`{ success: false, error: ... }`), and a fixed `Retry-After: 60` header when
 exhausted. The error text is `'Rate limit exceeded'` for `/api/setup/seed` and the
 public unsubscribe. Where a page shows the text to a person (the test mail,
-newsletter send-now and the palette search), it follows the person's language.
+newsletter send-now, the palette search and invitations), it follows the person's
+language.
 
 ## Why these limits
 
@@ -49,7 +51,7 @@ newsletter send-now and the palette search), it follows the person's language.
 
 Every current tier uses the same pattern: a **per-handler
 `require*RateLimit(key)` call** — setup, unsubscribe, newsletter
-send-now and palette search. Each helper returns either a 429 `Response` (to short-circuit) or
+send-now, palette search and invitations. Each helper returns either a 429 `Response` (to short-circuit) or
 `null`. The handler keeps full control over where the check sits relative to
 other validation.
 
