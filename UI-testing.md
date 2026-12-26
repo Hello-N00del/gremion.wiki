@@ -191,7 +191,7 @@ When `SMOKE_TENANT_HOST` is set, `playwright.config.ts` stamps it as `x-forwarde
 
 ## gremion-public
 
-The public portal has its own checks: `pnpm -C gremion-public check` (i18n compile, `svelte-kit sync`, `svelte-check`), `pnpm -C gremion-public test` (Vitest) and `pnpm -C gremion-public test:e2e` (Playwright; `tests/e2e/` holds `public-portal`, `i18n-locale`, `no-third-party-assets` and `portal-header-reflow`).
+The public portal has its own checks: `pnpm -C gremion-public check` (i18n compile, `svelte-kit sync`, `svelte-check`), `pnpm -C gremion-public test` (Vitest, with the projects `unit` and `mounted`, the latter mounting components in jsdom) and `pnpm -C gremion-public test:e2e` (Playwright; `tests/e2e/` holds `public-portal`, `i18n-locale`, `no-third-party-assets`, `portal-header-reflow` and `start-page`). No CI job runs the portal's Playwright tests; run them by hand.
 
 ---
 

@@ -40,6 +40,7 @@
 - [Migration register](https://github.com/Hello-N00del/gremion/wiki/Migration-register)
 - [Local CI](https://github.com/Hello-N00del/gremion/wiki/Local-CI)
 - [Code map](https://github.com/Hello-N00del/gremion/wiki/Code-map)
+- [SCHEMA citations in comments](https://github.com/Hello-N00del/gremion/blob/main/docs/schema-citations.md)
 
 **Security and compliance**
 - [Data protection](https://github.com/Hello-N00del/gremion/blob/main/docs/compliance.md)

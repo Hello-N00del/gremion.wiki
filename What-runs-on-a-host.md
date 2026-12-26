@@ -44,9 +44,11 @@ A data volume keeps the apps it already has, so an image bump does not reach an 
 
 `nextcloud-cron` runs Nextcloud's background jobs every 5 minutes. They clear away the parts of unfinished uploads, thin out old file versions and remove deleted calendar entries for good after Nextcloud's default times; this repository sets none of its own. The service is unhealthy when the last completed run is more than 2 hours old, and `gremion-cd` refuses a release while a state service is unhealthy. What is kept for how long is in [compliance.md](https://github.com/Hello-N00del/gremion/blob/main/docs/compliance.md), section 2.3.
 
+The nightly backup stops this service while it archives the volume with Nextcloud's files, and starts it again afterwards, also when the run fails. An installed host gets this with its host programs. See the [backup runbook](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/runbook/backup.md).
+
 ### Importing many or large files
 
-The Files page takes whole folders. A file above 10 MiB goes up in parts, so there is no size limit per file; the storage limit of the customer still applies. Starting the same import again skips what is there already with the same name and size. What to watch on the host meanwhile is in [pilot-services.md](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/pilot-services.md).
+The Files page takes whole folders. A file above 10 MiB goes up in parts, so there is no size limit per file; the storage limit of the customer still applies. Starting the same import again skips what is there already with the same name and size. An uploaded or imported file keeps the modification date it had on the device; a file that replaces another one is dated by the day it is replaced. What to watch on the host meanwhile is in [pilot-services.md](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/pilot-services.md).
 
 ### Files in the chat
 
@@ -63,6 +65,8 @@ Each colour runs the web app (`gremion-ui`), the public portal (`gremion-public`
 ## Monitoring project
 
 Grafana 12.4.0, Prometheus v3.1.0, Loki 3.7.0, Tempo 2.10.0, Alloy v1.14.0 and the blackbox exporter v0.26.0. Only the operator can reach it.
+
+Apart from this project, a host with [continuous deployment](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/continuous-deployment.md) mails the operator when its disk fills up. The watchdog reads the filesystem of the installation every ten minutes and mails from 80 percent (`CD_DISK_WARN_PCT`), then once a day while it lasts. It runs on the server it watches, so it does not replace a check from outside. An installed host gets this with its host programs.
 
 ## What does not run here
 

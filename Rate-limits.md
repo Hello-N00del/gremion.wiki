@@ -26,9 +26,9 @@ Closes gap **G-010** (Wave 3a, task T3.1).
 
 All tiers respond with `429 Too Many Requests`, a JSON envelope
 (`{ success: false, error: ... }`), and a fixed `Retry-After: 60` header when
-exhausted. The error text is `'Rate limit exceeded'` for every tier except the
-palette search, which answers in German (`'Zu viele Suchanfragen. Bitte warte
-einen Moment.'`) because the palette shows it to the person.
+exhausted. The error text is `'Rate limit exceeded'` for `/api/setup/seed` and the
+public unsubscribe. Where a page shows the text to a person (the test mail,
+newsletter send-now and the palette search), it follows the person's language.
 
 ## Why these limits
 

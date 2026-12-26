@@ -10,6 +10,9 @@ for the purpose.
 > These are **deliberate local steps** run by hand against a stack you stand
 > up for the purpose, not CI gates: no CI job runs this lane (the shared
 > integration lane runs in the `verify-integration-db` job).
+> The same job runs the database specs of `packages/provisioning` (what
+> `gremion-tenant init` and the control panel do in the database), see
+> [TESTING.md](https://github.com/Hello-N00del/gremion/blob/main/docs/TESTING.md).
 
 ---
 

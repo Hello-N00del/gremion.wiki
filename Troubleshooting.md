@@ -244,6 +244,16 @@ $DS restart postgres
 make down && $DS down -v && make up
 ```
 
+### `gremion-tenant init` stops on a database role (production)
+
+This concerns the database roles of the control panel, the access-record reader
+and the council app's requests. `init` takes an existing role as its own only
+when it is no superuser, owns nothing, has no members and belongs to exactly the
+roles `init` gives it. Every role it makes or changes also needs a name of its
+own. Otherwise it stops, names what to check and leaves the role as it is. How
+to grant a missing membership by hand:
+[pooled-stack-layout.md](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/pooled-stack-layout.md).
+
 ### Control-plane DB missing (`503` on every request)
 
 If `init-databases.sh` ran on a pre-existing volume the `control` DB may be
@@ -419,6 +429,16 @@ A customer's `config.json` that exists but cannot be read (not valid JSON, or it
 
 ---
 
+## A committee has no files folder
+
+The committee page has the button "Dateiordner anlegen" (Create files folder) for
+whoever may manage the structure of that committee, when the files module is on
+and the committee has no folder. The folder gets the same access as one made with
+the committee. When the file server does not answer, the worker tries again for
+24 hours.
+
+---
+
 ## Migrations
 
 Two migration sets run at boot: **control-plane** migrations
@@ -533,6 +553,9 @@ docker image prune -a --filter "until=240h"
 docker volume prune                         # unused anonymous volumes only; named volumes stay unless you add --all
 ```
 
+On a host with continuous deployment a mail warns before the disk is full, see
+[What runs on a host](https://github.com/Hello-N00del/gremion/wiki/What-runs-on-a-host#monitoring-project).
+
 > The state project's named volumes are project-scoped (`dev-state_pg-data`,
 > `dev-state_mailpit-data`, `dev-state_traefik-logs`,
 > `dev-state_vector-processed-logs`, plus one data volume per module database
@@ -557,6 +580,12 @@ bash -x scripts/backup.sh
 # A primary cause is a missing/empty RESTIC_PASSWORD or rclone backend config
 grep -E '^(RESTIC_PASSWORD|RCLONE_)' .env
 ```
+
+On a distribution host a run also fails when `nextcloud-cron` exists but does not
+run at the end, although the backup was made; the log names the command that
+starts it. A copy to a folder on the same server is reported as `copy=same-host`,
+not as an off-site copy. Details in the
+[backup runbook](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/runbook/backup.md).
 
 `service "postgres" is not running` from `backup.sh` or `restore.sh` on the local
 stack means the script addressed no running compose project: both call a bare

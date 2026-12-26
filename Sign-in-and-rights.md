@@ -184,8 +184,11 @@ call `resolve(event)` directly (the handles ahead of `authGuard` still run). The
 /livekit/, /element-call/, /element-call   Messaging module: the LiveKit proxy and the Element Call widget host; their own handlers authorise
 /newsletter/unsubscribe, /api/newsletter/unsubscribe, /content/unsubscribe
                                            Unsubscribe links opened by a recipient with no session; single-use token
-/api/internal/newsletter/render, /resolve-group, /send-mail, /api/internal/content/portal-publish
+/api/internal/newsletter/render, /resolve-group, /send-mail, /link-base
+/api/internal/content/portal-publish, /link-base
                                            Leaf callbacks: each handler refuses without its x-internal-auth secret
+/api/internal/leaf-audit/calendar, /content, /newsletter
+                                           Takes one audit log entry from that service; refuses without that service's x-internal-auth secret. The services do not send entries yet
 /api/setup/seed                            One-shot prod seed — guarded by X-Seed-Token + empty-DB
 /api/health                                Unauthenticated boot-status probe (no secrets)
 /api/public/protocols/*/pdf                Published-protocol PDF download — self-enforces published + public visibility

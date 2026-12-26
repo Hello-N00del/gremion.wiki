@@ -577,6 +577,12 @@ Schema migrations (the control plane and each customer's kernel chain) run in
 that `migrate` job and in the fleet run at `gremion-ui` boot, not per container by
 hand; the platform schema is applied by `gremion-tenant init`.
 
+With [continuous deployment](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/continuous-deployment.md) a timer
+releases the newest commit on the main branch that passed CI, without being asked
+when only application code changed; other changes wait for the operator. While a
+newer commit is still being checked, the newest green one behind it is taken. An
+installed host gets this with its host programs.
+
 **For a local stack or the Kubernetes path**, rebuild `gremion-ui` and
 `gremion-public` from source, then redeploy (`make rebuild`, or bump the image tag
 and re-apply the Kustomize overlay).

@@ -11,6 +11,17 @@ map). The panel **mutates nothing itself**: the only thing it writes is a
 request (`plt.submit_provisioning_request`), which the host-side executor
 verifies again and runs (TASK-043d).
 
+On "Neuer Mandant" every ticked module carries its own answer to the data
+protection impact assessment and its own document reference. One answer and
+reference can be copied into all ticked modules with one click; a module that
+already has an entry keeps it.
+
+Seeding a vertical and importing a member list offer every vertical under
+[`verticals/`](https://github.com/Hello-N00del/gremion/blob/main/verticals/README.md): today `stura` (student
+council), `municipal` (municipal council) and `university` (a university
+committee, the Senat). None is preselected, because playing in a vertical cannot
+be taken back. A new vertical needs no change to the panel's code.
+
 ## Who may use it (TRD-048)
 
 First, the host (R29-I11): every request whose `Host` is not the host of
