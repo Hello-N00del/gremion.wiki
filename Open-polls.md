@@ -15,7 +15,7 @@ The pilot measures which form members actually use. The standard form is chosen 
 - One question with 2 to 20 answers, one or several choices. A vote can be changed or withdrawn until the end.
 - The result shows counts only. The creator can choose that it also names who voted for what; the poll says so before anybody votes.
 - The creator can set an end date, a day and time at most a year ahead. The poll then closes by itself, also when nobody is online, and the date cannot be changed afterwards. The server's clock decides, and votes after the date are not counted. Other chat apps do not know the date and may still take votes, which Gremion does not count.
-- The creator can keep the result hidden until the end. When a room is archived, a hidden result of a poll that has not ended is shown. If the room is restored, it is hidden again.
+- The creator can keep the result hidden until the end. When a room is archived, a hidden result of a poll that has not ended is shown. If the room is restored, it is hidden again, unless the end date has passed: then the poll stays ended.
 - In Gremion only the creator ends a poll by hand, also before its end date. A new poll counts as unread, a vote does not.
 - The chat server knows each vote with its sender, also when the page shows counts only. What is stored is in [compliance.md](https://github.com/Hello-N00del/gremion/blob/main/docs/compliance.md), section 1.3.
 

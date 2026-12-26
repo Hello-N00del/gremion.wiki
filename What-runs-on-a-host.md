@@ -44,7 +44,7 @@ A data volume keeps the apps it already has, so an image bump does not reach an 
 
 `nextcloud-cron` runs Nextcloud's background jobs every 5 minutes. They clear away the parts of unfinished uploads, thin out old file versions and remove deleted calendar entries for good after Nextcloud's default times; this repository sets none of its own. The service is unhealthy when the last completed run is more than 2 hours old, and `gremion-cd` refuses a release while a state service is unhealthy. What is kept for how long is in [compliance.md](https://github.com/Hello-N00del/gremion/blob/main/docs/compliance.md), section 2.3.
 
-The nightly backup stops this service while it archives the volume with Nextcloud's files, and starts it again afterwards, also when the run fails. An installed host gets this with its host programs. See the [backup runbook](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/runbook/backup.md).
+A backup run stops this service while it archives the volume with Nextcloud's files, and starts it again afterwards, also when the run fails. An installed host gets this with its host programs. See the [backup runbook](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/runbook/backup.md).
 
 ### Importing many or large files
 
