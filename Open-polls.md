@@ -28,7 +28,7 @@ In the room of a committee or sub-committee, a member of it can choose "Termin i
 - The creator gives 2 to 20 dates, a title, a length and, if wanted, a place. Such a poll needs an end, at least two minutes before the first date. Several answers and visible names are on in advance.
 - Before sending, the dialog says in which committee's calendar the date will be entered, who can read it, and that nobody confirms it again.
 - After the end, the date with the most votes is entered, of tied dates the earlier one. It takes at least two voters, and the creator must still be a member of the committee.
-- The card in the room says what will happen, what happened or why nothing was entered, and names no person. Where the meeting may already be in the calendar, it asks to look.
+- A line on the card in the room says what will happen, what happened or why nothing was entered. That line names no person; who voted for what is shown on the card when the poll shows names. Where the meeting may already be in the calendar, it asks to look.
 - Dates in the room are German time.
 
 ## What texts may and may not say

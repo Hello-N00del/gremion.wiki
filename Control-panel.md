@@ -27,7 +27,7 @@ with. They are checked before anything is created (a refusal names the rule and
 the position, never a name) and written before the customer goes live. **The form
 of the panel does not send them yet**, and a request without them creates a
 customer as before. If writing them fails, the creation stops before the customer
-is live, and a new request resumes it. On a host, `gremion-executor` has to be
+is live, and a new request resumes it. If the customer already holds something else, or has been live before, nothing is written, the creation goes on, and the outcome of the request says so; the committees are then set up in the app. On a host, `gremion-executor` has to be
 restarted after the release that brought this; until then a request with
 committees is refused. Details:
 [Create a tenant](https://github.com/Hello-N00del/gremion/blob/main/docs/runbooks/tenant-lifecycle.md#create-a-tenant).
