@@ -451,8 +451,8 @@ A removal that Nextcloud refuses stays open and is tried again. A person who is 
 the folder although their removal is recorded as done is left there, and the log
 gets a `[provisioning-reconcile]` line with the committee's id: check whether
 somebody put them back by hand. A folder that cannot be listed is logged with the
-cause under the same tag. A release from before this looks only at the sign-in
-group.
+cause under the same tag. This describes the main branch; a released version may
+lag behind.
 
 ---
 

@@ -585,8 +585,8 @@ newer commit is still being checked, the newest green one behind it is taken.
 A commit on the program's list of rolled-back ones is never taken again by itself.
 While one lies between the live version and the newest commit, only the newest
 commit is judged: the timer waits until it is green, and `gremion-cd status` says
-why on a `rolled back:` line. A commit named with `release-now` is judged as
-before. Not every release that goes back is on that list, a rollback by hand for
+why on a `rolled back:` line. A commit named to `release-now` by its id is judged
+as before. Not every release that goes back is on that list, a rollback by hand for
 one; see [After a rollback](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/continuous-deployment.md#after-a-rollback).
 An installed host gets all of this with its host programs.
 
