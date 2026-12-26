@@ -136,6 +136,13 @@ and the `events` CLI ([runbooks/dead-letter.md](https://github.com/Hello-N00del/
 tables, backoff and idempotency gate below describe the shape that library
 implements.
 
+The calendar, content and newsletter services do it differently for their audit
+entries: about every 30 seconds they send the waiting rows to the app of their own
+version over HTTP (`/api/internal/leaf-audit/<service>`, `packages/ports/src/http-audit-publisher.ts`),
+one call at a time and with no database transaction open. There is no age cap: a row
+that is refused stays and is tried again, a delivered one is removed 7 days
+after it was made.
+
 **Outbox table + backoff + terminal.** The outbox is a table in the leaf's
 per-tenant DB with `status` (`pending`/`ok`/`failed`), `attempts`,
 `next_attempt_at`, `first_failed_at`, `last_error`. Use a capped exponential

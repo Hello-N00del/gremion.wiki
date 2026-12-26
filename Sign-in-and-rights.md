@@ -188,7 +188,7 @@ call `resolve(event)` directly (the handles ahead of `authGuard` still run). The
 /api/internal/content/portal-publish, /link-base
                                            Leaf callbacks: each handler refuses without its x-internal-auth secret
 /api/internal/leaf-audit/calendar, /content, /newsletter
-                                           Takes one audit log entry from that service; refuses without that service's x-internal-auth secret. Nothing calls these addresses yet
+                                           Takes one audit log entry from that service; refuses without that service's x-internal-auth secret. The calendar, content and newsletter services deliver their entries here
 /api/setup/seed                            One-shot prod seed — guarded by X-Seed-Token + empty-DB
 /api/health                                Unauthenticated boot-status probe (no secrets)
 /api/public/protocols/*/pdf                Published-protocol PDF download — self-enforces published + public visibility

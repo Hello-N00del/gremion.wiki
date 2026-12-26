@@ -22,6 +22,10 @@ the platform domain. They are placeholders. Substitute your own.
   resolutions and the PDF, where there is one. For a body that is not open to all
   members it says that nothing appears on the portal. Publishing is refused when
   something of this has changed since the preview.
+- Minutes that are not published, drafts and submitted ones, are read only by the
+  people on the committee's roster and the administrators above it, also in a
+  committee that is open to all members. Published minutes of an open committee
+  appear on the portal in full.
 
 Three things change, and each is one key or one file:
 

@@ -171,7 +171,7 @@ Most authenticated specs run against a local dev stack started with the `make` t
 - **Route protection** (`navigation.spec.ts`): protected routes redirect anonymous users to `/auth/login`, and the main navigation is hidden on the login page.
 - **Locale and assets** (`i18n-locale.spec.ts`, `no-third-party-assets.spec.ts`): the raw response carries the server-chosen `lang`, and the login page makes no request to a third-party font or icon host.
 - **Module routes** (`module-landing-routes.spec.ts`): the set of modules is read from `modules/` and `modules/disabled.json`, never restated in the spec.
-- **Protocols & resolutions** (`protocols-b4.spec.ts`): an admin creates a committee protocol under `/members/committees/:id/protokolle/new`, adds a resolution (Beschluss) with vote tallies, submits it for vote, and confirms a guest can read a draft but cannot edit or submit it; the Beschlussregister at `/members/committees/:id/beschluesse` lists published resolutions.
+- **Protocols & resolutions** (`protocols-b4.spec.ts`): an admin creates a committee protocol under `/members/committees/:id/protokolle/new`, adds a resolution (Beschluss) with vote tallies, submits it for vote, and confirms a guest cannot edit or submit it (the spec still expects a guest to read minutes that are not published; the app no longer allows that, and the case is to be turned round); the Beschlussregister at `/members/committees/:id/beschluesse` lists published resolutions.
 
 ### The `@smoke` post-build gate
 
