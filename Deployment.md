@@ -583,11 +583,16 @@ when only application code changed; other changes wait for the operator. While a
 newer commit is still being checked, the newest green one behind it is taken.
 
 A commit on the program's list of rolled-back ones is never taken again by itself.
-While one lies between the live version and the newest commit, only the newest
-commit is judged: the timer waits until it is green, and `gremion-cd status` says
-why on a `rolled back:` line. A commit named to `release-now` by its id is judged
-as before. Not every release that goes back is on that list, a rollback by hand for
-one; see [After a rollback](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/continuous-deployment.md#after-a-rollback).
+Right after such a rollback the timer releases nothing at all, until the operator
+runs `gremion-cd resume --accept-descendants` with a reason or releases the fix
+with `release-now`. After `resume`, while a listed commit lies between the live
+version and the newest commit, only the newest commit is judged: the timer takes
+it once it is green and passes the other checks, and `gremion-cd status` says why
+it waits on a `rolled back:` line. A commit named to `release-now` by its id is
+judged alone, as before. Not every release that goes back is on that list: one
+taken back by hand with `gremion-rollback` is not, while a live release taken back
+with `gremion-cd rollback` is; see
+[After a rollback](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/continuous-deployment.md#after-a-rollback).
 An installed host gets all of this with its host programs.
 
 **For a local stack or the Kubernetes path**, rebuild `gremion-ui` and

@@ -236,9 +236,10 @@ With the newsletter service, which an installed server runs, a newsletter is
 `sent` only when every recipient has been delivered. A recipient whose attempt
 failed is held for 15 minutes, so send the newsletter again after that time. An
 address that the mail server keeps refusing keeps the newsletter `failed`; take it off the
-list and send again. When two send passes meet, a newsletter that is already `sent`
-stays `sent`, unless the later one fails and someone on its list has not received
-it.
+list and send again. A send that takes 30 minutes is given up as `failed` and can
+be started again while the first one still runs. Once one of the two has finished
+it as `sent`, it stays `sent`, unless the other one then fails and someone on its
+list has not received it.
 
 A scheduled newsletter can be moved to another time or taken back to a draft until
 sending begins, with the same rights as scheduling. Details: [publishing module](https://github.com/Hello-N00del/gremion/blob/main/modules/publishing/README.md).
