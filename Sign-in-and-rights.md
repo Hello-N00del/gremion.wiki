@@ -112,7 +112,7 @@ The kernel's composed entries, verbatim from the manifests:
 | `committees`  | `Guest`        | governance | Gremien & Referate — council structure, guest-visible (matches protokolle/beschluesse). |
 | `portal`      | `CouncilAdmin` | governance | Council portal. |
 | `protokolle`  | `Guest`        | governance | Minutes archive — read-only, public-authenticated. |
-| `beschluesse` | `Guest`        | governance | Resolutions (Beschlüsse) archive — read-only, public-authenticated. |
+| `beschluesse` | `Guest`        | governance | Resolutions (Beschlüsse) of published minutes, also rejected, withdrawn and not voted on, with search and filters. What a viewer sees follows the visibility of the body; filing an objection takes `Member` or above. |
 
 When adding a top-level route, add its segment to the owning module's manifest
 `pages` list (not to a literal map). A build-time coverage test

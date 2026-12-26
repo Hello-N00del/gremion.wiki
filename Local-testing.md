@@ -328,7 +328,7 @@ governance domain:
 |---------|----------------|
 | **Members** | The directory lists seeded members; roles/capabilities render; a member can be opened and edited per the role model. |
 | **Org-unit tree / committees** | The council → committee → group hierarchy from the seed renders; committees show their assigned members. |
-| **Protocols** | A committee's protocols (*Protokolle*) list and open; a draft can be created and saved. |
+| **Protocols** | A committee's protocols (*Protokolle*) list and open; a draft can be created and saved. Whoever approves submitted minutes is shown what becomes public before publishing them. |
 | **Resolutions / *Beschlüsse*** | Resolutions attached to a protocol display; publishing a *Beschluss* appends to the **hash-chained audit log (INV-1)** — the chain must stay verifiable. |
 | **Decision rule / quorum (INV-5)** | A resolution records its quorum / decision-rule outcome; the engine rejects a decision that fails its rule. |
 | **No tenant** | On a fresh volume (no tenant) every host answers 404 and `/healthz` answers `200`; a provisioned tenant makes the surfaces above reachable. |

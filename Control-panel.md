@@ -22,6 +22,16 @@ council), `municipal` (municipal council) and `university` (a university
 committee, the Senat). None is preselected, because seeding a vertical cannot be
 undone. A new vertical needs no change to the panel's code.
 
+A create request may also carry the committees and offices the customer begins
+with. They are checked before anything is created (a refusal names the rule and
+the position, never a name) and written before the customer goes live. **The form
+of the panel does not send them yet**, and a request without them creates a
+customer as before. If writing them fails, the creation stops before the customer
+is live, and a new request resumes it. On a host, `gremion-executor` has to be
+restarted after the release that brought this; until then a request with
+committees is refused. Details:
+[Create a tenant](https://github.com/Hello-N00del/gremion/blob/main/docs/runbooks/tenant-lifecycle.md#create-a-tenant).
+
 ## Who may use it (TRD-048)
 
 First, the host (R29-I11): every request whose `Host` is not the host of

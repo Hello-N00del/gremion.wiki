@@ -404,7 +404,8 @@ markup
 
 - `baseNavSchema` is the base template: the Arbeitsbereich section (overview, plus
   the calendar, tasks, files and messages entries, each carrying a `moduleId`), the
-  Gremien section (committees + protokolle/beschlüsse, both guest-readable), the
+  Gremien section (committees, Protokolle and Beschlüsse, each its own entry and
+  guest-readable), the
   Öffentlichkeit section (portal admin and the content entry), and the Verwaltung
   section (Mitglieder, Einstellungen, Systemstatus). Module entries carry a
   `moduleId`, so a deselected module's entry is hidden instead of dangling.

@@ -439,6 +439,23 @@ the committee. When the file server does not answer, the worker tries again for
 
 ---
 
+## Somebody who left is still in a committee's folder
+
+For customers on the new user management, the worker takes out whom the roster no
+longer places, also when a membership simply ended by its date. It looks at a few
+committees every minute, at the committee's sign-in group and at the folder's own
+group. It removes only a person with an ended membership on record, and nobody who
+has a running or later membership or an office there.
+
+A removal that Nextcloud refuses stays open and is tried again. A person who is in
+the folder although their removal is recorded as done is left there, and the log
+gets a `[provisioning-reconcile]` line with the committee's id: check whether
+somebody put them back by hand. A folder that cannot be listed is logged with the
+cause under the same tag. A release from before this looks only at the sign-in
+group.
+
+---
+
 ## Migrations
 
 Two migration sets run at boot: **control-plane** migrations

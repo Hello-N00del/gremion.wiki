@@ -580,8 +580,15 @@ hand; the platform schema is applied by `gremion-tenant init`.
 With [continuous deployment](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/continuous-deployment.md) a timer
 releases the newest commit on the main branch that passed CI, without being asked
 when only application code changed; other changes wait for the operator. While a
-newer commit is still being checked, the newest green one behind it is taken. An
-installed host gets this with its host programs.
+newer commit is still being checked, the newest green one behind it is taken.
+
+A commit on the program's list of rolled-back ones is never taken again by itself.
+While one lies between the live version and the newest commit, only the newest
+commit is judged: the timer waits until it is green, and `gremion-cd status` says
+why on a `rolled back:` line. A commit named with `release-now` is judged as
+before. Not every release that goes back is on that list, a rollback by hand for
+one; see [After a rollback](https://github.com/Hello-N00del/gremion/blob/main/docs/ops/continuous-deployment.md#after-a-rollback).
+An installed host gets all of this with its host programs.
 
 **For a local stack or the Kubernetes path**, rebuild `gremion-ui` and
 `gremion-public` from source, then redeploy (`make rebuild`, or bump the image tag

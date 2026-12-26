@@ -9,7 +9,8 @@ Closes gap **G-010** (Wave 3a, task T3.1).
 
 | Tier              | Limit | Window | Applies to                                       | Key            | Where enforced                                              |
 |-------------------|------:|--------|--------------------------------------------------|----------------|-------------------------------------------------------------|
-| Setup config      |   5   | 1 hour | `/api/setup/seed`, `/api/setup/test-smtp`         | Client IP      | Inside each handler, **before** setup-token validation      |
+| Seed              |   5   | 1 hour | `/api/setup/seed` (one budget with the test mail) | Client IP      | Inside the handler, **before** the seed token is compared   |
+| Test mail         |   5   | 1 hour | `/api/setup/test-smtp`                            | Client IP, and user id | Inside the handler: per IP **before** the sign-in check, per user after the IT-admin check |
 | Public unsubscribe|  10   | 1 hour | `/api/newsletter/unsubscribe`                    | Client IP      | Inside the handler, **before** token lookup                 |
 | Newsletter send-now |  3 | 1 hour | `/api/newsletter/[id]/send-now`                  | User id        | Inside the handler, after the role gate                     |
 | Palette search    |  60   | 1 minute | `/api/search`, and the search for people to add on a committee page (one shared budget) | Tenant + user id | Inside the handler, after the sign-in and customer checks |
@@ -34,11 +35,11 @@ language.
 
 ## Why these limits
 
-- **Setup (5/hour, IP):** the setup token is bearer-style and only present
-  during initial install. The IP-keyed cap blunts brute-force guessing of
-  the token without locking out a legitimate operator working through the
-  wizard. Limit runs **before** token validation so wrong-token attempts
-  still count.
+- **Seed and test mail (5/hour):** the seed is guarded by a static token, and
+  the cap blunts guessing it. The test mail is guarded by the sign-in: a signed-in
+  person with the IT-admin right. It opens an outbound connection to a server
+  named in the request, so its per-IP cap runs before the sign-in check and
+  refused attempts count too. A second cap of the same size counts per person.
 - **Unsubscribe (10/hour, IP):** the endpoint is unauthenticated by design
   (one-click email links). IP is the only stable identity available; the
   ceiling is high enough that an entire office sharing an egress IP can
@@ -53,7 +54,7 @@ Every current tier uses the same pattern: a **per-handler
 `require*RateLimit(key)` call** — setup, unsubscribe, newsletter
 send-now, palette search and invitations. Each helper returns either a 429 `Response` (to short-circuit) or
 `null`. The handler keeps full control over where the check sits relative to
-other validation.
+other validation. The test mail's per-person cap is counted in its handler.
 
 (A hook-level guard variant — pattern-matching a route prefix + HTTP method
 in `hooks.server.ts` before the handler runs, to avoid replicating the same

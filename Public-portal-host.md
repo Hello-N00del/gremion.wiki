@@ -15,6 +15,11 @@ the platform domain. They are placeholders. Substitute your own.
   from one hand-placed file instead (step 3).
 - The portal is not tenant-aware. It reads the one database named in its
   environment. This runbook is for an install with one customer.
+- What becomes public is decided in the app. Before submitted minutes are
+  published, whoever approves them sees a preview: title, body, date, text,
+  resolutions and the PDF, where there is one. For a body that is not open to all
+  members it says that nothing appears on the portal. Publishing is refused when
+  something of this has changed since the preview.
 - It assumes the portal is mounted at `/` (`PUBLIC_BASE_PATH` empty in
   `state.env`, the default).
 
